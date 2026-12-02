@@ -23,11 +23,36 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteTitle = `${company.brand} — White-Label Technical Build Team`;
+const siteDescription =
+  "BuildPartner is a white-label technical build team for agencies: GoHighLevel, n8n, Make, Zapier, websites and AI agents, built inside your accounts.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${company.domain}`),
-  title: `${company.brand} — White-Label Technical Build Team`,
-  description:
-    "A dedicated technical builder, backed by QA and a full team, working white-label inside your accounts. GoHighLevel, Make, n8n, Zapier, websites, and AI agents — architected and delivered. You keep the client. We build.",
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: company.brand,
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${company.brand}: white-label technical build team`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/og-image.png"],
+  },
   verification: {
     google: "wFToSBKTuJHocxBW9xo5xSbKzqoq1Z8V5gF5Pm3pong",
   },

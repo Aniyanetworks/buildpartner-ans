@@ -7,10 +7,28 @@ import WhatWeBuild from "@/components/WhatWeBuild";
 import Proof from "@/components/Proof";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
+import { company, socialLinks } from "@/lib/data";
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.brand,
+  legalName: company.operator,
+  url: `https://${company.domain}`,
+  logo: `https://${company.domain}/logo.png`,
+  email: company.email,
+  sameAs: socialLinks.map((s) => s.href),
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header />
       <main className="flex-1">
         <Hero />

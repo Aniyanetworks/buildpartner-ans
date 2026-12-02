@@ -3,6 +3,7 @@ import { company } from "@/lib/data";
 import { B, Callout, ContactCard, LegalShell, List, Section } from "@/components/legal/parts";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: `Privacy Policy — ${company.brand}`,
   description: `How ${company.brand}, operated by ${company.operator}, collects, uses, and safeguards your information.`,
 };

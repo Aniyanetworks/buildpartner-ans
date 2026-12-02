@@ -3,6 +3,7 @@ import { company } from "@/lib/data";
 import { B, ContactCard, InlineLink, LegalShell, Section, Sub } from "@/components/legal/parts";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: `Terms and Conditions — ${company.brand}`,
   description: `The terms that apply when you use the ${company.brand} website and services.`,
 };

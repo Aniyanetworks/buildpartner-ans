@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   caseStudies,
   caseStudiesIntro,
@@ -125,79 +125,77 @@ function CaseCard({ study, index }: { study: CaseStudy; index: number }) {
         </svg>
       </button>
 
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.div
-            id={panelId}
-            key="details"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="mt-8 space-y-6">
-              <div>
-                <Label>Client</Label>
-                <p className="mt-2 text-sm leading-relaxed text-ink md:text-base">
-                  {study.clientType}
-                </p>
-              </div>
-              <div>
-                <Label>Problem</Label>
-                <p className="mt-2 text-sm leading-relaxed text-ink md:text-base">
-                  {study.problem}
-                </p>
-              </div>
-              <div>
-                <Label>What we built</Label>
-                <ul className="mt-2 space-y-2">
-                  {study.built.map((line) => (
-                    <li
-                      key={line}
-                      className="flex gap-3 text-sm leading-relaxed text-ink-soft md:text-base"
-                    >
-                      <span
-                        aria-hidden
-                        className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-ink-soft"
-                      />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      {/* Always rendered so the text stays in the page HTML for search engines;
+          collapsed state is visual only (grid row animates 0fr -> 1fr). */}
+      <div
+        id={panelId}
+        inert={!open}
+        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="mt-8 space-y-6">
+            <div>
+              <Label>Client</Label>
+              <p className="mt-2 text-sm leading-relaxed text-ink md:text-base">
+                {study.clientType}
+              </p>
             </div>
+            <div>
+              <Label>Problem</Label>
+              <p className="mt-2 text-sm leading-relaxed text-ink md:text-base">
+                {study.problem}
+              </p>
+            </div>
+            <div>
+              <Label>What we built</Label>
+              <ul className="mt-2 space-y-2">
+                {study.built.map((line) => (
+                  <li
+                    key={line}
+                    className="flex gap-3 text-sm leading-relaxed text-ink-soft md:text-base"
+                  >
+                    <span
+                      aria-hidden
+                      className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-ink-soft"
+                    />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-            <div className="mt-auto pt-8">
-              <div className="rounded-xl border border-line bg-canvas/60 p-5">
-                <Label>Outcome</Label>
-                <ul className="mt-3 space-y-2">
-                  {study.outcome.map((line) => (
-                    <li
-                      key={line}
-                      className="flex gap-3 text-sm leading-relaxed text-ink md:text-base"
+          <div className="mt-auto pt-8">
+            <div className="rounded-xl border border-line bg-canvas/60 p-5">
+              <Label>Outcome</Label>
+              <ul className="mt-3 space-y-2">
+                {study.outcome.map((line) => (
+                  <li
+                    key={line}
+                    className="flex gap-3 text-sm leading-relaxed text-ink md:text-base"
+                  >
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 16 16"
+                      className="mt-[0.3em] h-4 w-4 shrink-0 text-accent"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     >
-                      <svg
-                        aria-hidden
-                        viewBox="0 0 16 16"
-                        className="mt-[0.3em] h-4 w-4 shrink-0 text-accent"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M3 8.5l3.2 3.2L13 4.8" />
-                      </svg>
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      <path d="M3 8.5l3.2 3.2L13 4.8" />
+                    </svg>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </motion.article>
   );
 }
