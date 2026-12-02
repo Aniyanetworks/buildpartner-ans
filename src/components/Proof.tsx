@@ -1,11 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { credentials } from "@/lib/data";
+import { caseStudies, caseStudiesIntro, credentials } from "@/lib/data";
 
-/* PROOF SECTION - TO BE COMPLETED
-   This section is a stub. Do not add testimonials, review scores,
-   or client names until real, verifiable proof is available. */
+/* PROOF SECTION
+   Anonymized case studies only. Do not add client names, logos, URLs,
+   testimonials, review scores or numeric results until real, approved
+   figures are available. */
+
+function Label({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">
+      {children}
+    </p>
+  );
+}
+
 export default function Proof() {
   return (
     <section
@@ -16,33 +26,127 @@ export default function Proof() {
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-ink-soft">
           Proof
         </p>
-        <h2 className="mt-6 max-w-2xl font-display text-4xl tracking-tight md:text-6xl">
-          Credentials, verified.
+        <h2 className="mt-6 max-w-3xl font-display text-4xl tracking-tight md:text-6xl">
+          {caseStudiesIntro.heading}
         </h2>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+          {caseStudiesIntro.body}
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+          {caseStudies.map((study, i) => (
+            <motion.article
+              key={study.index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, delay: (i % 2) * 0.1 }}
+              className="flex flex-col rounded-2xl border border-line bg-surface p-6 md:p-8"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-xs tracking-widest text-accent">
+                  {study.index}
+                </span>
+                <ul className="flex flex-wrap justify-end gap-2">
+                  {study.stack.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-soft"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <h3 className="mt-6 font-display text-2xl tracking-tight text-ink md:text-3xl">
+                {study.title}
+              </h3>
+
+              <div className="mt-8 space-y-6">
+                <div>
+                  <Label>Client</Label>
+                  <p className="mt-2 text-sm leading-relaxed text-ink md:text-base">
+                    {study.clientType}
+                  </p>
+                </div>
+                <div>
+                  <Label>Problem</Label>
+                  <p className="mt-2 text-sm leading-relaxed text-ink md:text-base">
+                    {study.problem}
+                  </p>
+                </div>
+                <div>
+                  <Label>What we built</Label>
+                  <ul className="mt-2 space-y-2">
+                    {study.built.map((line) => (
+                      <li
+                        key={line}
+                        className="flex gap-3 text-sm leading-relaxed text-ink-soft md:text-base"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-ink-soft"
+                        />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-auto pt-8">
+                <div className="rounded-xl border border-line bg-canvas/60 p-5">
+                  <Label>Outcome</Label>
+                  <ul className="mt-3 space-y-2">
+                    {study.outcome.map((line) => (
+                      <li
+                        key={line}
+                        className="flex gap-3 text-sm leading-relaxed text-ink md:text-base"
+                      >
+                        <svg
+                          aria-hidden
+                          viewBox="0 0 16 16"
+                          className="mt-[0.3em] h-4 w-4 shrink-0 text-accent"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M3 8.5l3.2 3.2L13 4.8" />
+                        </svg>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <motion.ul
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.8 }}
-          className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
+          transition={{ duration: 0.6 }}
+          className="mt-12 flex flex-wrap items-center gap-3"
         >
           {credentials.map((cred) => (
-            <div
+            <li
               key={cred.label}
-              className="flex flex-col items-center justify-center gap-2 bg-surface px-8 py-14 text-center"
+              className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2"
             >
-              <span className="font-display text-xl tracking-tight text-accent">
+              <span className="font-display text-sm tracking-tight text-accent">
                 {cred.label}
               </span>
-              <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-ink-soft">
                 {cred.sublabel}
               </span>
-            </div>
+            </li>
           ))}
-        </motion.div>
-
-        {/* Featured case study goes here once available. */}
+        </motion.ul>
       </div>
     </section>
   );

@@ -105,3 +105,104 @@ export const credentials = [
   { label: "AZ-104", sublabel: "Azure Administrator" },
   { label: "AZ-400", sublabel: "DevOps Engineer Expert" },
 ];
+
+// Anonymized case studies. No client names, logos or URLs anywhere.
+// Only facts confirmed in project source docs. Do NOT add numeric results
+// until the real figures are supplied and approved.
+export const caseStudiesIntro = {
+  heading: "Builds we've shipped, invisibly.",
+  body: "Every project below was delivered white-label inside our partner's accounts. Names are withheld, because that's the point.",
+};
+
+export type CaseStudy = {
+  index: string;
+  title: string;
+  stack: string[];
+  clientType: string;
+  problem: string;
+  built: string[];
+  outcome: string[];
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    index: "01",
+    title: "AI booking assistant for a revenue agency's HVAC client",
+    stack: ["GoHighLevel", "AI agent", "Calendar routing"],
+    clientType:
+      "HVAC companies served through a home-services marketing agency, including contractors with multi-rep sales teams.",
+    problem:
+      "Calendars showed reps as free on their days off, so round robin could book appointments nobody could take. The AI agent was transferring callers instead of booking them, and sending transfers to a full voicemail box.",
+    built: [
+      "Fixed availability at the source: each rep's calendar now counts toward conflict checks, so days off block slots.",
+      "Reworked the voice agent's booking: it offers same-day slots, asks for a name only when one is missing, promises a callback when a transfer isn't answered, and emails the team when no slot is open.",
+      "Built-in agent rules: STOP is honored, repair and install prices are never quoted, and the agent says it is automated when asked.",
+      "Scored every agent change against test scenarios before it went live.",
+    ],
+    outcome: [
+      "Round robin respects personal time and days off for every rep.",
+      "Same-day slots are offered instead of an empty calendar.",
+      "Callers who ask for a person get a callback promise, and the team gets an alert.",
+    ],
+  },
+  {
+    index: "02",
+    title: "White-label server-side tracking for a growth agency",
+    stack: ["n8n", "Meta CAPI", "Webhooks"],
+    clientType:
+      "Growth agencies and their clients across several industries, delivered inside the agency's own accounts.",
+    problem:
+      "Purchases happened outside the website, inside booking widgets and hosted checkouts. The browser pixel caught only a fraction of sales, often without a value, so Meta was optimizing blind and ad reports didn't match real sales.",
+    built: [
+      "Booking platforms to n8n: the payment webhook is filtered, the booking source is classified, a dedup table blocks repeats, and each sale goes to Meta's Conversions API with hashed customer details and the real value.",
+      "Hosted checkout to n8n: every sale triggers a customer lookup and a Purchase event with the amount actually paid. Test, zero-value and refund sales are filtered out.",
+      "A working setup for GoHighLevel's own Conversions step, documented for other accounts.",
+      "Revenue in the CRM: each booking becomes one opportunity with its value and source, plus a dashboard of booking revenue by source.",
+    ],
+    outcome: [
+      "Purchases reach Meta from the server, whether or not the browser pixel fires.",
+      "Reported purchases were checked against real sales and matched.",
+      "Repeat webhooks don't double-count a sale.",
+      "Booking revenue by source is visible in the CRM, and the client confirmed the live numbers matched.",
+    ],
+  },
+  {
+    index: "03",
+    title: "Lead magnet engine for a niche consulting brand",
+    stack: ["GoHighLevel", "n8n", "Email automation"],
+    clientType:
+      "A business coach running paid Meta ads to a library of free resources.",
+    problem:
+      "Followers who commented or messaged a keyword were meant to get a free resource automatically. Keywords didn't always trigger, follow-ups failed, and leads arrived through landing pages, forms and DMs with no single place to see them.",
+    built: [
+      "Keyword resource senders for Instagram and Facebook comments and DMs, each keyword delivering its own resource, with an AI step that maps free-text comments to the right keyword.",
+      "Audited the live automations and fixed the causes: follow-ups blocked by Meta's 24-hour messaging window, contacts held for days inside a workflow, and exact-match keyword rules.",
+      "A lead pipeline (New Lead, Contacted, Qualified, Won / Lost) created automatically from form submissions and tagged leads, with a dashboard of leads by funnel.",
+    ],
+    outcome: [
+      "The Facebook DM keyword workflow no longer holds contacts for days, and repeat keywords are no longer skipped.",
+      "Funnel leads get a pipeline stage automatically.",
+      "The client can filter leads by date and by funnel.",
+    ],
+  },
+  {
+    index: "04",
+    title: "Resellable AI receptionist snapshots for a home-services SaaS",
+    stack: ["GHL snapshots", "AI chat and voice", "Missed-call text-back"],
+    clientType:
+      "An HVAC company whose follow-up system was packaged into a product for other home-service businesses.",
+    problem:
+      "One company's follow-up system needed to become a product other home-service businesses could buy and install.",
+    built: [
+      "Three plans delivered as GoHighLevel snapshots. Basic covers missed-call text-back, lead replies, reminders, estimate follow-up and review requests. Pro adds an AI chat and voice assistant, complaint handling and reactivation. Advanced adds a per-customer CRM integration.",
+      "Template snapshots for HVAC, plumbing, electrical and lead capture.",
+      "A customer academy course, a Results & ROI dashboard, and a sales site with a demo request form.",
+      "A test plan with AI testers for voice and SMS scenarios.",
+    ],
+    outcome: [
+      "A new customer is set up by installing a snapshot instead of a custom build.",
+      "One system ships in three tiers, so pricing follows features.",
+      "The ROI dashboard shows revenue from won jobs and paid invoices.",
+    ],
+  },
+];
