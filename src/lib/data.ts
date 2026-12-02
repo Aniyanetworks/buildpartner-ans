@@ -59,7 +59,8 @@ export const whyUs = [
   {
     index: "004",
     title: "White-label by default",
-    description: "Your brand, your client relationship. We stay behind the curtain.",
+    description:
+      "Your brand, your client relationship. We stay behind the curtain.",
   },
   {
     index: "005",
@@ -122,6 +123,7 @@ export type CaseStudy = {
   problem: string;
   built: string[];
   outcome: string[];
+  video: { id: string; title: string };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -144,6 +146,10 @@ export const caseStudies: CaseStudy[] = [
       "Same-day slots are offered instead of an empty calendar.",
       "Callers who ask for a person get a callback promise, and the team gets an alert.",
     ],
+    video: {
+      id: "EBg0Buy1hHw",
+      title: "AI Booking Agent for HVAC: No More Leads Lost to Voicemail",
+    },
   },
   {
     index: "02",
@@ -165,6 +171,11 @@ export const caseStudies: CaseStudy[] = [
       "Repeat webhooks don't double-count a sale.",
       "Booking revenue by source is visible in the CRM, and the client confirmed the live numbers matched.",
     ],
+    video: {
+      id: "gKXhcfl1mf8",
+      title:
+        "Server-Side Meta Tracking with n8n: Make Ad Reports Match Real Sales",
+    },
   },
   {
     index: "03",
@@ -184,6 +195,10 @@ export const caseStudies: CaseStudy[] = [
       "Funnel leads get a pipeline stage automatically.",
       "The client can filter leads by date and by funnel.",
     ],
+    video: {
+      id: "HP75ujkrADY",
+      title: "Instagram Comment-to-DM Automation: Fix Missed Keywords",
+    },
   },
   {
     index: "04",
@@ -204,5 +219,10 @@ export const caseStudies: CaseStudy[] = [
       "One system ships in three tiers, so pricing follows features.",
       "The ROI dashboard shows revenue from won jobs and paid invoices.",
     ],
+    video: {
+      id: "6iHhEn3Powc",
+      title:
+        "Resellable AI Receptionist Snapshots for Home Services (GoHighLevel)",
+    },
   },
 ];
