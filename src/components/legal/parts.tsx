@@ -123,7 +123,7 @@ export function InlineLink({ href, children }: { href: string; children: React.R
   );
 }
 
-function LegalFooter() {
+export function LegalFooter() {
   return (
     <footer className="border-t border-line px-6 py-14 md:px-12">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.4fr_1fr_1fr]">

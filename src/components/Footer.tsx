@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company, navLinks, socialLinks } from "@/lib/data";
+import { services } from "@/lib/services";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -36,6 +37,22 @@ export default function Footer() {
           >
             Start a Project
           </a>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
+            Services
+          </span>
+          {services.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              data-cursor="hover"
+              className="text-sm text-ink-soft transition-colors hover:text-ink"
+            >
+              {s.name}
+            </Link>
+          ))}
         </div>
 
         <div className="flex flex-col gap-3">

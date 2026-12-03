@@ -17,6 +17,7 @@ const organizationJsonLd = {
   url: `https://${company.domain}`,
   logo: `https://${company.domain}/logo.png`,
   email: company.email,
+  telephone: `+1${company.phone.replace(/\D/g, "")}`,
   sameAs: socialLinks.map((s) => s.href),
 };
 
