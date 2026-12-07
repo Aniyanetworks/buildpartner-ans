@@ -12,6 +12,7 @@ export const company = {
 export const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/buildpartnercc" },
   { label: "Facebook", href: "https://www.facebook.com/buildpartner" },
+  { label: "YouTube", href: "https://www.youtube.com/@buildpartnercc" },
 ];
 
 export const navLinks = [
