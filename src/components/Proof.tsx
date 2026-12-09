@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import VideoFacade from "./VideoFacade";
 import {
   caseStudies,
   caseStudiesIntro,
   credentials,
   type CaseStudy,
 } from "@/lib/data";
+import { getCasePageByIndex } from "@/lib/caseStudyPages";
 
 /* PROOF SECTION
    Anonymized case studies only. Do not add client names, logos, URLs,
@@ -19,53 +22,6 @@ function Label({ children }: { children: React.ReactNode }) {
     <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">
       {children}
     </p>
-  );
-}
-
-/* Click-to-load YouTube player: shows the thumbnail, and only loads the
-   iframe when clicked, so four videos don't slow the page down. */
-function VideoFacade({ id, title }: { id: string; title: string }) {
-  const [playing, setPlaying] = useState(false);
-  return (
-    <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-xl border border-line bg-canvas">
-      {playing ? (
-        <iframe
-          className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlaying(true)}
-          aria-label={`Play video: ${title}`}
-          data-cursor="hover"
-          className="group absolute inset-0 h-full w-full"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover opacity-70 transition-opacity duration-500 group-hover:opacity-100"
-          />
-          <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-canvas transition-transform duration-300 group-hover:scale-110">
-              <svg
-                viewBox="0 0 24 24"
-                className="ml-1 h-6 w-6"
-                fill="currentColor"
-                aria-hidden
-              >
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
-          </span>
-        </button>
-      )}
-    </div>
   );
 }
 
@@ -101,6 +57,19 @@ function CaseCard({ study, index }: { study: CaseStudy; index: number }) {
       </h3>
 
       <VideoFacade id={study.video.id} title={study.video.title} />
+
+      {(() => {
+        const page = getCasePageByIndex(study.index);
+        return page ? (
+          <Link
+            href={`/case-studies/${page.slug}`}
+            data-cursor="hover"
+            className="mt-5 inline-block font-mono text-xs uppercase tracking-widest text-accent underline underline-offset-4 hover:brightness-110"
+          >
+            Read the full case study
+          </Link>
+        ) : null;
+      })()}
 
       <button
         type="button"

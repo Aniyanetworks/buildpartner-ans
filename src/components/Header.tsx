@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { navLinks } from "@/lib/data";
 import { services } from "@/lib/services";
+import { casePages } from "@/lib/caseStudyPages";
 import Logo from "./Logo";
 
 export default function Header({ home = true }: { home?: boolean }) {
@@ -59,6 +60,29 @@ export default function Header({ home = true }: { home?: boolean }) {
                     className="rounded-xl px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-canvas hover:text-ink"
                   >
                     {s.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="group relative">
+            <Link
+              href="/case-studies"
+              data-cursor="hover"
+              className="font-display text-sm uppercase tracking-wide text-ink-soft transition-colors group-hover:text-ink group-focus-within:text-ink"
+            >
+              Case Studies
+            </Link>
+            <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-4 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="flex w-64 flex-col gap-1 rounded-2xl border border-line bg-surface p-2">
+                {casePages.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/case-studies/${c.slug}`}
+                    data-cursor="hover"
+                    className="rounded-xl px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-canvas hover:text-ink"
+                  >
+                    {c.navName}
                   </Link>
                 ))}
               </div>
@@ -127,6 +151,25 @@ export default function Header({ home = true }: { home?: boolean }) {
                     className="font-display text-xl tracking-wide"
                   >
                     {s.name}
+                  </Link>
+                ))}
+              </div>
+              <div className="flex flex-col gap-3">
+                <Link
+                  href="/case-studies"
+                  onClick={() => setMenuOpen(false)}
+                  className="font-mono text-xs uppercase tracking-widest text-ink-soft"
+                >
+                  Case Studies
+                </Link>
+                {casePages.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/case-studies/${c.slug}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="font-display text-xl tracking-wide"
+                  >
+                    {c.navName}
                   </Link>
                 ))}
               </div>

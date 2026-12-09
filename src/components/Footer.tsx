@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { company, navLinks, socialLinks } from "@/lib/data";
 import { services } from "@/lib/services";
+import { casePages } from "@/lib/caseStudyPages";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -51,6 +52,26 @@ export default function Footer() {
               className="text-sm text-ink-soft transition-colors hover:text-ink"
             >
               {s.name}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <Link
+            href="/case-studies"
+            data-cursor="hover"
+            className="font-mono text-xs uppercase tracking-widest text-ink-soft transition-colors hover:text-ink"
+          >
+            Case studies
+          </Link>
+          {casePages.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/case-studies/${c.slug}`}
+              data-cursor="hover"
+              className="text-sm text-ink-soft transition-colors hover:text-ink"
+            >
+              {c.navName}
             </Link>
           ))}
         </div>

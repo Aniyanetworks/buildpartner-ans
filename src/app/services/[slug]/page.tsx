@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { company } from "@/lib/data";
 import { getService, services } from "@/lib/services";
+import { getCasePageByIndex } from "@/lib/caseStudyPages";
 import Header from "@/components/Header";
 import { LegalFooter } from "@/components/legal/parts";
 
@@ -139,7 +140,11 @@ export default async function ServicePage({
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{p.text}</p>
                   <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     <Link
-                      href="/#proof"
+                      href={
+                        getCasePageByIndex(p.caseIndex)
+                          ? `/case-studies/${getCasePageByIndex(p.caseIndex)!.slug}`
+                          : "/#proof"
+                      }
                       className="text-accent underline underline-offset-4 hover:brightness-110"
                     >
                       See the case study
