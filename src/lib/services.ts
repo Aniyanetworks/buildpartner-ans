@@ -64,7 +64,7 @@ export const services: Service[] = [
     name: "n8n automation",
     title: "n8n Automation and Server-Side Meta Tracking",
     description:
-      "White-label n8n automation for agencies: webhooks to Meta Conversions API, deduplication, CRM revenue reporting and keyword DM workflows, built in your accounts.",
+      "White-label n8n automation for agencies: server-side Meta CAPI tracking, deduplication, CRM revenue reports and keyword DM flows, in your accounts.",
     h1: "n8n automation and server-side tracking, built in your accounts",
     intro:
       "When a sale happens outside your client's website, the browser pixel misses it. We build the n8n workflows that send those events to Meta from the server, and the automations around them.",

@@ -7,7 +7,7 @@ import { LegalFooter } from "@/components/legal/parts";
 
 const title = `White-Label Automation Case Studies for Agencies | ${company.brand}`;
 const description =
-  "Four white-label builds delivered inside partner accounts: an AI booking agent, server-side Meta tracking, a comment-to-DM lead magnet engine and resellable snapshots.";
+  "Four white-label builds in partner accounts: an AI booking agent, server-side Meta tracking, a comment-to-DM lead magnet engine and resellable snapshots.";
 
 export const metadata: Metadata = {
   title,

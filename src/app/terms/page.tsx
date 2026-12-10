@@ -2,10 +2,21 @@ import type { Metadata } from "next";
 import { company } from "@/lib/data";
 import { B, ContactCard, InlineLink, LegalShell, Section, Sub } from "@/components/legal/parts";
 
+const title = `Terms and Conditions — ${company.brand}`;
+const description = `These are the terms and conditions that apply when you visit the ${company.brand} website or use our white-label build services. Please read them first.`;
+
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
-  title: `Terms and Conditions — ${company.brand}`,
-  description: `The terms that apply when you use the ${company.brand} website and services.`,
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/terms",
+    siteName: company.brand,
+    title,
+    description,
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function TermsPage() {

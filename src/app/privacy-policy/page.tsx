@@ -2,10 +2,21 @@ import type { Metadata } from "next";
 import { company } from "@/lib/data";
 import { B, Callout, ContactCard, LegalShell, List, Section } from "@/components/legal/parts";
 
+const title = `Privacy Policy — ${company.brand}`;
+const description = `How ${company.brand}, operated by ${company.operator}, collects, uses, and safeguards your information.`;
+
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy-policy" },
-  title: `Privacy Policy — ${company.brand}`,
-  description: `How ${company.brand}, operated by ${company.operator}, collects, uses, and safeguards your information.`,
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/privacy-policy",
+    siteName: company.brand,
+    title,
+    description,
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function PrivacyPolicyPage() {
