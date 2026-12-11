@@ -47,14 +47,14 @@ export default function WhyUs() {
             <div
               key={item.index}
               data-cursor="hover"
-              className={`why-card group flex flex-col justify-between bg-surface p-10 transition-colors duration-500 hover:bg-ink hover:text-canvas ${
+              className={`why-card group flex flex-col justify-between bg-surface p-6 transition-colors duration-500 sm:p-10 hover:bg-ink hover:text-canvas ${
                 i === whyUs.length - 1 ? "sm:col-span-2 lg:col-span-2" : ""
               }`}
             >
               <span className="font-mono text-sm text-accent">
                 [{item.index}]
               </span>
-              <div className="mt-16">
+              <div className="mt-6 sm:mt-16">
                 <h3 className="font-display text-xl tracking-tight">
                   {item.title}
                 </h3>
