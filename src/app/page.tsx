@@ -13,12 +13,21 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: company.brand,
+  alternateName: ["Build Partner", company.domain],
   legalName: company.operator,
   url: `https://${company.domain}`,
   logo: `https://${company.domain}/logo.png`,
   email: company.email,
   telephone: `+1${company.phone.replace(/\D/g, "")}`,
   sameAs: socialLinks.map((s) => s.href),
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: company.brand,
+  alternateName: ["Build Partner", company.domain],
+  url: `https://${company.domain}`,
 };
 
 export default function Home() {
@@ -28,6 +37,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Header />

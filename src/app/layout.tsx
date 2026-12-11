@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteTitle = `${company.brand} — White-Label Technical Build Team`;
+const siteTitle = `${company.brand} (${company.domain}) — White-Label Build Team`;
 const siteDescription =
   "BuildPartner is a white-label technical build team for agencies: GoHighLevel, n8n, Make, Zapier, websites and AI agents, built inside your accounts.";
 
