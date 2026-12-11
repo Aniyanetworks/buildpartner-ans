@@ -19,7 +19,7 @@ import { getCasePageByIndex } from "@/lib/caseStudyPages";
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">
+    <p className="font-mono text-xs uppercase tracking-[0.25em] text-ink-soft">
       {children}
     </p>
   );
@@ -44,7 +44,7 @@ function CaseCard({ study, index }: { study: CaseStudy; index: number }) {
           {study.stack.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-soft"
+              className="rounded-full border border-line px-3 py-1 font-mono text-xs uppercase tracking-wider text-ink-soft"
             >
               {tag}
             </li>
@@ -64,7 +64,7 @@ function CaseCard({ study, index }: { study: CaseStudy; index: number }) {
           <Link
             href={`/case-studies/${page.slug}`}
             data-cursor="hover"
-            className="mt-5 inline-block font-mono text-xs uppercase tracking-widest text-accent underline underline-offset-4 hover:brightness-110"
+            className="mt-2 inline-block py-3 font-mono text-xs uppercase tracking-widest text-accent underline underline-offset-4 hover:brightness-110"
           >
             Read the full case study
           </Link>
@@ -207,7 +207,7 @@ export default function Proof() {
               <span className="font-display text-sm tracking-tight text-accent">
                 {cred.label}
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+              <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
                 {cred.sublabel}
               </span>
             </li>

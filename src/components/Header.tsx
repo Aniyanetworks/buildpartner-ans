@@ -102,7 +102,7 @@ export default function Header({ home = true }: { home?: boolean }) {
 
         <button
           data-cursor="hover"
-          className="flex flex-col gap-1.5 md:hidden"
+          className="-m-4 flex flex-col gap-1.5 p-4 md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >

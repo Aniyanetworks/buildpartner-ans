@@ -31,11 +31,11 @@ export default function VideoFacade({ id, title }: { id: string; title: string }
             loading="lazy"
             className="h-full w-full object-cover opacity-70 transition-opacity duration-500 group-hover:opacity-100"
           />
-          <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-canvas transition-transform duration-300 group-hover:scale-110">
+          <span className="absolute inset-0 flex items-end justify-end p-3 sm:items-center sm:justify-center sm:p-0">
+            <span className="flex h-11 w-11 items-center sm:h-16 sm:w-16 justify-center rounded-full bg-accent text-canvas transition-transform duration-300 group-hover:scale-110">
               <svg
                 viewBox="0 0 24 24"
-                className="ml-1 h-6 w-6"
+                className="ml-0.5 h-5 w-5 sm:ml-1 sm:h-6 sm:w-6"
                 fill="currentColor"
                 aria-hidden
               >

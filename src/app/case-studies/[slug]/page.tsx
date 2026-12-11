@@ -161,7 +161,7 @@ export default async function CaseStudyPage({
             {study.stack.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-soft"
+                className="rounded-full border border-line px-3 py-1 font-mono text-xs uppercase tracking-wider text-ink-soft"
               >
                 {tag}
               </li>

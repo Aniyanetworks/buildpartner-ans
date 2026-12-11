@@ -17,7 +17,7 @@ export default function Footer() {
           <p className="mt-1 text-sm text-ink-soft">{company.email}</p>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-0 md:gap-3">
           <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
             Menu
           </span>
@@ -26,7 +26,7 @@ export default function Footer() {
               key={link.href}
               href={link.href}
               data-cursor="hover"
-              className="text-sm text-ink-soft transition-colors hover:text-ink"
+              className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
             >
               {link.label}
             </a>
@@ -34,13 +34,13 @@ export default function Footer() {
           <a
             href="#book"
             data-cursor="hover"
-            className="text-sm text-ink-soft transition-colors hover:text-ink"
+            className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
           >
             Start a Project
           </a>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-0 md:gap-3">
           <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
             Services
           </span>
@@ -49,18 +49,18 @@ export default function Footer() {
               key={s.slug}
               href={`/services/${s.slug}`}
               data-cursor="hover"
-              className="text-sm text-ink-soft transition-colors hover:text-ink"
+              className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
             >
               {s.name}
             </Link>
           ))}
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-0 md:gap-3">
           <Link
             href="/case-studies"
             data-cursor="hover"
-            className="font-mono text-xs uppercase tracking-widest text-ink-soft transition-colors hover:text-ink"
+            className="block py-2.5 font-mono text-xs uppercase tracking-widest text-ink-soft transition-colors hover:text-ink md:py-0"
           >
             Case studies
           </Link>
@@ -69,14 +69,14 @@ export default function Footer() {
               key={c.slug}
               href={`/case-studies/${c.slug}`}
               data-cursor="hover"
-              className="text-sm text-ink-soft transition-colors hover:text-ink"
+              className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
             >
               {c.navName}
             </Link>
           ))}
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-0 md:gap-3">
           <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
             Legal
           </span>
@@ -85,7 +85,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="hover"
-            className="text-sm text-ink-soft transition-colors hover:text-ink"
+            className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
           >
             Privacy Policy
           </Link>
@@ -94,12 +94,12 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="hover"
-            className="text-sm text-ink-soft transition-colors hover:text-ink"
+            className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
           >
             Terms of Service
           </Link>
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-0 md:gap-3">
           <span className="font-mono text-xs uppercase tracking-widest text-ink-soft">
             Follow
           </span>
@@ -110,7 +110,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="hover"
-              className="text-sm text-ink-soft transition-colors hover:text-ink"
+              className="block py-2.5 text-sm text-ink-soft transition-colors hover:text-ink md:py-0"
             >
               {link.label}
             </a>

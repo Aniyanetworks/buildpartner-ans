@@ -360,7 +360,7 @@ export default function LeadForm() {
             >
               {/* progress */}
               <div className="mb-8">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
+                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest">
                   {STEPS.map((s, i) => (
                     <span
                       key={s.label}
@@ -411,7 +411,7 @@ export default function LeadForm() {
                       <div className="grid gap-5">
                         <Field label="Agency / company name" name="company_name" autoComplete="organization" value={values.company_name} onChange={set("company_name")} shake={0} />
                         <div>
-                          <p className="mb-2.5 font-mono text-[11px] uppercase tracking-widest text-ink-soft">What do you need built?</p>
+                          <p className="mb-2.5 font-mono text-xs uppercase tracking-widest text-ink-soft">What do you need built?</p>
                           <div className="flex flex-wrap gap-2">
                             {SERVICES.map((s) => (
                               <Chip key={s} active={services.includes(s)} onClick={() => toggleService(s)}>
@@ -421,7 +421,7 @@ export default function LeadForm() {
                           </div>
                         </div>
                         <div>
-                          <p className="mb-2.5 font-mono text-[11px] uppercase tracking-widest text-ink-soft">Timeline</p>
+                          <p className="mb-2.5 font-mono text-xs uppercase tracking-widest text-ink-soft">Timeline</p>
                           <div className="flex flex-wrap gap-2">
                             {TIMELINES.map((t) => (
                               <Chip key={t} active={timeline === t} onClick={() => setTimeline(timeline === t ? "" : t)}>
@@ -444,7 +444,7 @@ export default function LeadForm() {
                             ["Building", services.length ? services.join(", ") : "Not specified"],
                           ].map(([k, v]) => (
                             <div key={k} className="flex gap-4">
-                              <dt className="w-16 shrink-0 font-mono text-[11px] uppercase tracking-widest text-ink-soft">{k}</dt>
+                              <dt className="w-16 shrink-0 font-mono text-xs uppercase tracking-widest text-ink-soft">{k}</dt>
                               <dd className="min-w-0 break-words text-ink">{v}</dd>
                             </div>
                           ))}
