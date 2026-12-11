@@ -48,12 +48,12 @@ export default function HowWeHelp() {
             <div
               key={item.index}
               data-cursor="hover"
-              className="help-card group flex flex-col justify-between bg-surface p-10 transition-colors duration-500 hover:bg-accent hover:text-canvas"
+              className="help-card group flex flex-col justify-between bg-surface p-6 md:p-10 transition-colors duration-500 hover:bg-accent hover:text-canvas"
             >
               <span className="font-mono text-sm text-accent transition-colors duration-500 group-hover:text-canvas">
                 [{item.index}]
               </span>
-              <div className="mt-16">
+              <div className="mt-6 md:mt-16">
                 <h3 className="font-display text-2xl tracking-tight">
                   {item.title}
                 </h3>

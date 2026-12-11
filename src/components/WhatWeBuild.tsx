@@ -70,9 +70,9 @@ export default function WhatWeBuild() {
               <div
                 key={item.title}
                 data-cursor="hover"
-                className="build-item group flex min-h-42 flex-col justify-between bg-surface p-6 transition-colors duration-500 hover:bg-accent"
+                className="build-item group flex flex-row items-center gap-4 bg-surface p-5 sm:min-h-42 sm:flex-col sm:items-stretch sm:justify-between sm:gap-0 sm:p-6 transition-colors duration-500 hover:bg-accent"
               >
-                <Icon className="h-7 w-7 text-accent transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:text-canvas" />
+                <Icon className="h-7 w-7 shrink-0 text-accent transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:text-canvas" />
                 <h3 className="font-display text-lg tracking-tight text-ink transition-colors duration-500 group-hover:text-canvas">
                   {item.title}
                 </h3>
